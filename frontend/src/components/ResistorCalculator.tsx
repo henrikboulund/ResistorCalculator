@@ -112,6 +112,11 @@ export default function ResistorCalculator() {
   const baseValue = digit1 * 10 + digit2;
   const resistance = baseValue * multiplier;
 
+  // Parse tolerance percentage and calculate min/max values
+  const tolerancePercent = parseFloat(tolerance.replace('±', '').replace('%', ''));
+  const minResistance = resistance * (1 - tolerancePercent / 100);
+  const maxResistance = resistance * (1 + tolerancePercent / 100);
+
   return (
     <div className="resistor-calculator">
       <h2>4-Band Resistor Calculator</h2>
@@ -149,6 +154,9 @@ export default function ResistorCalculator() {
       <div className="result">
         <span className="resistance-value">{formatResistance(resistance)}</span>
         <span className="tolerance-value">{tolerance}</span>
+        <span className="resistance-range">
+          Min: {formatResistance(minResistance)} — Max: {formatResistance(maxResistance)}
+        </span>
       </div>
 
       <div className="selectors">
