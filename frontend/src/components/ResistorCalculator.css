@@ -1,0 +1,208 @@
+.resistor-calculator {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.resistor-calculator h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* Resistor Visual */
+.resistor-visual {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.resistor-body {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.resistor-lead {
+  width: 40px;
+  height: 4px;
+  background: linear-gradient(to bottom, #c0c0c0, #808080, #c0c0c0);
+}
+
+.resistor-bands {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 16px;
+  background: linear-gradient(
+    to bottom,
+    #d4b896 0%,
+    #c9a882 20%,
+    #e8d4b8 50%,
+    #c9a882 80%,
+    #d4b896 100%
+  );
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.resistor-bands::before,
+.resistor-bands::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    #b8a080 0%,
+    #a89070 50%,
+    #b8a080 100%
+  );
+  border-radius: 4px;
+}
+
+.resistor-bands::before {
+  left: 0;
+}
+
+.resistor-bands::after {
+  right: 0;
+}
+
+.band {
+  width: 12px;
+  height: 40px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+.band-gap {
+  width: 20px;
+}
+
+.band.tolerance.none {
+  border: 2px dashed #666;
+  background: transparent;
+}
+
+/* Result Display */
+.result {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: rgba(100, 100, 100, 0.1);
+  border-radius: 12px;
+}
+
+.resistance-value {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #4caf50;
+  margin-bottom: 0.5rem;
+}
+
+.tolerance-value {
+  display: block;
+  font-size: 1.2rem;
+  color: #888;
+}
+
+/* Color Selectors */
+.selectors {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.color-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.color-selector-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.color-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.color-button {
+  width: 36px;
+  height: 36px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  position: relative;
+}
+
+.color-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.color-button.selected {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px #4caf50, 0 2px 8px rgba(0, 0, 0, 0.3);
+  transform: scale(1.1);
+}
+
+.color-button.light {
+  border-color: #333;
+}
+
+.color-button.light.selected {
+  border-color: #333;
+}
+
+.none-label {
+  font-size: 0.6rem;
+  color: #888;
+}
+
+.selected-color-name {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* Responsive Design */
+@media (max-width: 500px) {
+  .resistor-calculator {
+    padding: 1rem;
+  }
+
+  .color-button {
+    width: 30px;
+    height: 30px;
+  }
+
+  .resistance-value {
+    font-size: 2rem;
+  }
+
+  .band {
+    width: 10px;
+    height: 32px;
+  }
+
+  .band-gap {
+    width: 14px;
+  }
+
+  .resistor-bands {
+    padding: 16px 12px;
+    gap: 6px;
+  }
+
+  .resistor-lead {
+    width: 25px;
+  }
+}
